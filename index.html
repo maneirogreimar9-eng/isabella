@@ -3,17 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mi año contigo 2026 — Greimar & Isabella</title>
+  <title>Mi año contigo 2026 — Greimar &amp; Isabella</title>
 
-  <!-- Tipografías display/sans + cursiva para detalles -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,500;1,700&display=swap"
     rel="stylesheet"
   />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
@@ -44,7 +41,6 @@
       font-style: italic;
     }
 
-    /* Marco vertical tipo Historias de Instagram / Wrapped */
     .story-shell {
       position: relative;
       width: 100%;
@@ -74,7 +70,6 @@
       }
     }
 
-    /* Barra superior segmentada */
     .progress-segments {
       display: grid;
       gap: 4px;
@@ -94,16 +89,17 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
-    .progress-seg.done .progress-seg-fill { width: 100%; }
-    .progress-seg.active .progress-seg-fill { width: 100%; }
+    .progress-seg.done .progress-seg-fill,
+    .progress-seg.active .progress-seg-fill {
+      width: 100%;
+    }
 
-    /* Zonas de toque en bordes izquierdo/derecho */
     .tap-zone-left,
     .tap-zone-right {
       position: absolute;
       top: 64px;
-      bottom: 76px;
-      width: 24%;
+      bottom: 84px;
+      width: 20%;
       z-index: 15;
       background: transparent;
       border: 0;
@@ -113,7 +109,6 @@
     .tap-zone-left { left: 0; }
     .tap-zone-right { right: 0; }
 
-    /* Diapositivas */
     .slides-stage {
       position: relative;
       flex: 1 1 auto;
@@ -128,7 +123,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 24px 24px;
+      padding: 18px 22px 26px;
       opacity: 0;
       transform: translateY(14px) scale(0.985);
       pointer-events: none;
@@ -145,17 +140,10 @@
     }
 
     @keyframes storyEnter {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Polaroid con cinta adhesiva */
     .polaroid {
       width: 100%;
       max-width: 292px;
@@ -166,7 +154,6 @@
       position: relative;
       transition: transform 0.25s ease;
     }
-    .polaroid:hover { transform: scale(1.015); }
     .tilt-left { transform: rotate(-2deg); }
     .tilt-right { transform: rotate(2deg); }
 
@@ -183,21 +170,19 @@
       pointer-events: none;
     }
 
-    /* Corazón animado */
     @keyframes heartBeat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08); }
     }
     .heart-beat { animation: heartBeat 1.8s ease-in-out infinite; }
 
-    /* Vinilo giratorio */
     @keyframes spinVinyl {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     .vinyl-disc {
-      width: 210px;
-      height: 210px;
+      width: 196px;
+      height: 196px;
       border-radius: 999px;
       background:
         radial-gradient(circle at center, #FF2E5B 0 22%, #1A0B24 23% 25%, #2B133B 26% 36%, #14071D 37% 52%, #291238 53% 68%, #110618 69% 100%);
@@ -206,16 +191,13 @@
       animation: spinVinyl 6.5s linear infinite;
       animation-play-state: paused;
     }
-    .vinyl-disc.spinning {
-      animation-play-state: running;
-    }
+    .vinyl-disc.spinning { animation-play-state: running; }
 
-    /* Sobre animado + revelación escalonada */
     .envelope-wrap {
       position: relative;
       width: 100%;
-      max-width: 300px;
-      height: 198px;
+      max-width: 296px;
+      height: 190px;
       margin: 0 auto;
       cursor: pointer;
       perspective: 900px;
@@ -241,7 +223,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 108px;
+      height: 104px;
       background: #FFA6D9;
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
@@ -251,7 +233,7 @@
     }
     .env-seal {
       position: absolute;
-      top: 82px;
+      top: 78px;
       left: 50%;
       transform: translateX(-50%);
       width: 48px;
@@ -263,9 +245,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.35rem;
-      box-shadow: 0 8px 20px rgba(255, 46, 91, 0.45);
       z-index: 5;
-      transition: opacity 0.3s ease, transform 0.3s ease;
       pointer-events: none;
     }
     .envelope-wrap.open .env-flap {
@@ -280,7 +260,7 @@
     .letter-stage {
       width: 100%;
       max-width: 340px;
-      max-height: 70dvh;
+      max-height: 62dvh;
       overflow-y: auto;
       background: #FFFDF7;
       border-radius: 24px;
@@ -288,7 +268,6 @@
       box-shadow: 0 24px 54px rgba(0, 0, 0, 0.32);
       text-align: left;
     }
-
     .letter-para {
       opacity: 0;
       transform: translateY(14px);
@@ -299,17 +278,14 @@
       transform: translateY(0);
     }
 
-    /* Tarjeta final */
     .summary-card {
       width: 100%;
-      max-width: 312px;
+      max-width: 316px;
       border-radius: 28px;
       padding: 22px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
     }
 
-    /* Confeti sutil */
     .confetti-piece {
       position: fixed;
       top: -24px;
@@ -322,7 +298,6 @@
       100% { transform: translateY(108vh) rotate(340deg); opacity: 0; }
     }
 
-    /* Barra flotante discreta de música continua */
     .music-pill {
       position: fixed;
       right: 14px;
@@ -331,10 +306,10 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 11px;
+      padding: 7px 12px;
       border-radius: 999px;
-      background: rgba(20, 7, 29, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 7, 29, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #FFFFFF;
       backdrop-filter: blur(10px);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
@@ -347,16 +322,16 @@
     }
     @media (max-width: 639px) {
       .music-pill {
-        right: 10px;
-        bottom: 74px;
-        padding: 6px 10px;
-      }
-      .music-pill .music-label {
-        max-width: 105px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: 10px;
+        width: calc(100% - 28px);
+        max-width: 410px;
+        justify-content: space-between;
       }
     }
 
-    /* Decoración sutil y equilibrada en áreas vacías */
     .deco-chip {
       position: absolute;
       pointer-events: none;
@@ -380,40 +355,27 @@
       opacity: 0.72;
       z-index: 1;
     }
-    .slide-frame-accent {
-      position: relative;
-      border: 1.5px dashed rgba(255, 255, 255, 0.32);
-      border-radius: 26px;
-      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.06);
-    }
   </style>
 </head>
 <body>
   <div class="story-shell" id="storyShell">
-    <!-- Cabecera con barra segmentada y contador -->
     <header class="relative z-30 px-4 pt-3.5 pb-2">
       <div class="progress-segments" id="progressSegments"></div>
       <div class="mt-2 flex items-center justify-between text-[11px] font-bold tracking-wider uppercase opacity-80">
         <span>Greimar &amp; Isabella · 2026</span>
-        <span id="storyCounter">1 / 15</span>
+        <span id="storyCounter">1 / 11</span>
       </div>
     </header>
 
-    <!-- Zonas invisibles de toque rápido en bordes -->
     <button type="button" class="tap-zone-left" id="tapPrev" aria-label="Historia anterior"></button>
     <button type="button" class="tap-zone-right" id="tapNext" aria-label="Siguiente historia"></button>
 
-    <!-- Escenario de historias -->
     <main class="slides-stage" id="slidesStage">
       <!-- 1. Portada -->
       <section class="slide active text-center gap-4" data-bg="#FF2E5B" data-dark="false">
         <span class="deco-chip top-5 left-5">✦</span>
         <span class="deco-chip top-8 right-6">♡</span>
-        <span class="deco-chip top-24 left-8 text-xs">✧</span>
-        <span class="deco-chip bottom-20 left-7">✧</span>
-        <span class="deco-chip bottom-16 right-5">♥</span>
         <span class="deco-sticker top-5 right-16">2026</span>
-        <span class="deco-sticker bottom-6 left-6">∞</span>
         <p class="text-xs font-extrabold uppercase tracking-[0.22em] opacity-85">Wrapped de pareja</p>
         <h1 class="text-5xl font-extrabold leading-[0.98] tracking-tight">
           Mi 2026<br />
@@ -433,11 +395,8 @@
         </p>
       </section>
 
-      <!-- 2. Cifras rápidas -->
+      <!-- 2. Cifras -->
       <section class="slide text-left px-7 gap-5" data-bg="#3B146B" data-dark="false">
-        <span class="deco-chip top-5 right-6 text-[#FF78C4]">✦</span>
-        <span class="deco-chip top-20 right-14 text-[#7CE8FF]">✧</span>
-        <span class="deco-chip bottom-14 left-6 text-[#FFE66D]">✧</span>
         <span class="deco-sticker top-5 left-7 text-[#FFE66D]">Stats</span>
         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FF78C4]">Nuestro año en cifras</p>
         <div class="w-full space-y-4">
@@ -456,781 +415,145 @@
         </div>
       </section>
 
-      <!-- 3. Top 5 momentos (resumen) -->
+      <!-- 3. Top 5 resumen -->
       <section class="slide items-start text-left px-7" data-bg="#FF78C4" data-dark="true">
-        <span class="deco-chip top-6 right-6 text-[#14071D]">♡</span>
-        <span class="deco-chip bottom-14 right-7 text-[#14071D]">✦</span>
         <span class="deco-sticker top-5 right-16 text-[#14071D] bg-white/40 border-[#14071D]/15">Top 5</span>
         <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#14071D]/70 mb-1">Ranking 2026</p>
         <h2 class="text-4xl font-extrabold text-[#14071D] leading-none mb-5">
           Nuestros <span class="font-serif-italic text-5xl font-normal">5</span><br />momentos
         </h2>
-        <ol class="w-full space-y-3.5 text-[#14071D]">
+        <ol class="w-full space-y-3 text-[#14071D]">
           <li class="flex items-center gap-3.5 bg-white/45 rounded-2xl px-4 py-2.5">
             <span class="text-2xl font-extrabold w-6">5</span>
-            <span class="text-sm font-bold leading-snug">La niña más grosera que conozco</span>
+            <span class="text-sm font-bold">La niña más grosera que conozco</span>
           </li>
           <li class="flex items-center gap-3.5 bg-white/45 rounded-2xl px-4 py-2.5">
             <span class="text-2xl font-extrabold w-6">4</span>
-            <span class="text-sm font-bold leading-snug">Cuando me diste flores a distancia</span>
+            <span class="text-sm font-bold">Cuando me diste flores a distancia</span>
           </li>
           <li class="flex items-center gap-3.5 bg-white/45 rounded-2xl px-4 py-2.5">
             <span class="text-2xl font-extrabold w-6">3</span>
-            <span class="text-sm font-bold leading-snug">Cuando te fuiste a Margarita</span>
+            <span class="text-sm font-bold">Cuando te fuiste a Margarita</span>
           </li>
           <li class="flex items-center gap-3.5 bg-white/45 rounded-2xl px-4 py-2.5">
             <span class="text-2xl font-extrabold w-6">2</span>
-            <span class="text-sm font-bold leading-snug">Un día súper diferente</span>
+            <span class="text-sm font-bold">Un día súper diferente</span>
           </li>
           <li class="flex items-center gap-3.5 bg-white/65 rounded-2xl px-4 py-2.5">
             <span class="text-2xl font-extrabold w-6 text-[#FF2E5B]">1</span>
-           
-<span class="text-sm font-extrabold leading-snug">La nota de insta que hizo conocernos...</span>
-            
+            <span class="text-sm font-extrabold">La nota de insta que hizo conocernos...</span>
           </li>
         </ol>
       </section>
 
-      <!-- 4. Momento #5 -->
+      <!-- 4. Momento #5 -> top5.jpg -->
       <section class="slide text-center" data-bg="#A36BFF" data-dark="false">
-        <span class="deco-chip top-6 left-6">✦</span>
-        <span class="deco-chip top-14 right-8">✧</span>
-        <span class="deco-chip bottom-16 right-6">♡</span>
         <span class="deco-sticker top-6 right-7">Dic</span>
         <span class="text-6xl font-extrabold leading-none mb-4">5</span>
-        <img src="https://github.com/maneirogreimar9-eng/isabella/blob/main/top1.jpg">
+        <div class="polaroid tilt-right relative z-30">
           <div class="tape"></div>
-          <div class="w-full aspect-[4/3.6] rounded bg-[#ECE2FF] overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-[#14071D]/25">
-            <img id="photoM5" src="https://github.com/maneirogreimar9-eng/isabella/blob/main/top5.jpg"class="w-full h-full object-cover hidden" alt="Momento 5" />
-            <div id="phM5" class="p-4 text-center text-[#14071D]">
-              <span class="text-3xl block mb-1">😈</span>
-              <span class="text-xs font-extrabold">Toca para subir foto · Momento 5</span>
-            </div>
+          <div class="w-full aspect-[4/3.6] rounded bg-[#ECE2FF] overflow-hidden">
+            <img src="./top5.jpg" alt="Momento 5 — Isabella" class="w-full h-full object-cover" />
           </div>
-          <input type="file" accept="image/*" class="hidden photo-input" data-img="photoM5" data-ph="phM5" />
           <p class="font-serif-italic text-[#14071D] text-base mt-3">La niña más grosera que conozco · diciembre</p>
-        </label>
-        <button type="button" class="clear-photo-btn relative z-30 mt-3 text-[11px] font-bold underline opacity-80 hover:opacity-100" data-img="photoM5" data-ph="phM5">
-          Quitar foto guardada
-        </button>
+        </div>
       </section>
 
-      <!-- 5. Momento #4 -->
+      <!-- 5. Momento #4 -> top4.jpg -->
       <section class="slide text-center" data-bg="#FFE66D" data-dark="true">
-        <span class="deco-chip top-6 right-6 text-[#14071D]">✧</span>
-        <span class="deco-chip top-14 left-8 text-[#14071D]">✦</span>
-        <span class="deco-chip bottom-16 left-6 text-[#14071D]">♡</span>
         <span class="deco-sticker top-6 left-7 text-[#14071D] bg-black/10 border-black/15">Sep</span>
         <span class="text-6xl font-extrabold text-[#14071D] leading-none mb-4">4</span>
-        <label class="polaroid tilt-left relative z-30 cursor-pointer block">
+        <div class="polaroid tilt-left relative z-30">
           <div class="tape"></div>
-          <div class="w-full aspect-[4/3.6] rounded bg-[#FFF7CC] overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-[#14071D]/25">
-            <img id="photoM4" src="https://github.com/maneirogreimar9-eng/isabella/blob/main/top4.jpg" class="w-full h-full object-cover hidden" alt="Momento 4" />
-            <div id="phM4" class="p-4 text-center text-[#14071D]">
-              <span class="text-3xl block mb-1">💐</span>
-              <span class="text-xs font-extrabold">Toca para subir foto · Momento 4</span>
-            </div>
+          <div class="w-full aspect-[4/3.6] rounded bg-[#FFF7CC] overflow-hidden">
+            <img src="./top4.jpg" alt="Momento 4 — Flores" class="w-full h-full object-cover" />
           </div>
-          <input type="file" accept="image/*" class="hidden photo-input" data-img="photoM4" data-ph="phM4" />
           <p class="font-serif-italic text-[#14071D] text-base mt-3">Cuando me diste flores a distancia · septiembre</p>
-        </label>
-        <button type="button" class="clear-photo-btn relative z-30 mt-3 text-[11px] font-bold underline opacity-80 hover:opacity-100" data-img="photoM4" data-ph="phM4">
-          Quitar foto guardada
-        </button>
+        </div>
       </section>
 
-      <!-- 6. Momento #3 -->
+      <!-- 6. Momento #3 -> top3.jpg -->
       <section class="slide text-center" data-bg="#FF5C8D" data-dark="false">
-        <span class="deco-chip top-6 left-6">♡</span>
-        <span class="deco-chip top-14 right-8">✦</span>
-        <span class="deco-chip bottom-16 right-6">✦</span>
         <span class="deco-sticker top-6 right-7">Margarita</span>
         <span class="text-6xl font-extrabold leading-none mb-4">3</span>
-        <label class="polaroid tilt-right relative z-30 cursor-pointer block">
+        <div class="polaroid tilt-right relative z-30">
           <div class="tape"></div>
-          <div class="w-full aspect-[4/3.6] rounded bg-[#FFE0EA] overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-[#14071D]/25">
-            <img id="photoM3" src="https://github.com/maneirogreimar9-eng/isabella/blob/main/top3.jpg"class="w-full h-full object-cover hidden" alt="Momento 3" />
-            <div id="phM3" class="p-4 text-center text-[#14071D]">
-              <span class="text-3xl block mb-1">🏝️</span>
-              <span class="text-xs font-extrabold">Toca para subir foto · Momento 3</span>
-            </div>
+          <div class="w-full aspect-[4/3.6] rounded bg-[#FFE0EA] overflow-hidden">
+            <img src="./top3.jpg" alt="Momento 3 — Margarita" class="w-full h-full object-cover" />
           </div>
-          <input type="file" accept="image/*" class="hidden photo-input" data-img="photoM3" data-ph="phM3" />
-          <p class="font-serif-italic text-[#14071D] text-base mt-3">Cuando te fuiste a Margarita · septiembre</p>
-        </label>
-        <button type="button" class="clear-photo-btn relative z-30 mt-3 text-[11px] font-bold underline opacity-80 hover:opacity-100" data-img="photoM3" data-ph="phM3">
-          Quitar foto guardada
-        </button>
+          <p class="font-serif-italic text-[#14071D] text-base mt-3">Cuando te fuiste a Margarita</p>
+        </div>
       </section>
 
-      <!-- 7. Momento #2 -->
-      <section class="slide text-center" data-bg="#FF8A1E" data-dark="true">
-        <span class="deco-chip top-6 right-6 text-[#14071D]">✦</span>
-        <span class="deco-chip top-14 left-8 text-[#14071D]">♡</span>
-        <span class="deco-chip bottom-16 left-6 text-[#14071D]">✧</span>
-        <span class="deco-sticker top-6 left-7 text-[#14071D] bg-black/10 border-black/15">Ago</span>
-        <span class="text-6xl font-extrabold text-[#14071D] leading-none mb-4">2</span>
-        <label class="polaroid tilt-left relative z-30 cursor-pointer block">
+      <!-- 7. Momento #2 -> top2.jpg -->
+      <section class="slide text-center" data-bg="#22B8CF" data-dark="false">
+        <span class="deco-sticker top-6 left-7">Top 2</span>
+        <span class="text-6xl font-extrabold leading-none mb-4">2</span>
+        <div class="polaroid tilt-left relative z-30">
           <div class="tape"></div>
-          <div class="w-full aspect-[4/3.6] rounded bg-[#FFE6CC] overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-[#14071D]/25">
-            <img id="photoM2" class="w-full h-full object-cover hidden" alt="Momento 2" />
-            <div id="phM2" class="p-4 text-center text-[#14071D]">
-              <span class="text-3xl block mb-1">✨</span>
-              <span class="text-xs font-extrabold">Toca para subir foto · Momento 2</span>
-            </div>
+          <div class="w-full aspect-[4/3.6] rounded bg-[#D8F6FA] overflow-hidden">
+            <img src="./top2.jpg" alt="Momento 2 — Un día súper diferente" class="w-full h-full object-cover" />
           </div>
-          <input type="file" accept="image/*" class="hidden photo-input" data-img="photoM2" data-ph="phM2" />
-          <p class="font-serif-italic text-[#14071D] text-base mt-3">Un día súper diferente · agosto</p>
-        </label>
-        <button type="button" class="clear-photo-btn relative z-30 mt-3 text-[11px] font-bold underline opacity-80 hover:opacity-100" data-img="photoM2" data-ph="phM2">
-          Quitar foto guardada
-        </button>
+          <p class="font-serif-italic text-[#14071D] text-base mt-3">Un día súper diferente</p>
+        </div>
       </section>
 
-      <!-- 8. Momento #1 -->
+      <!-- 8. Momento #1 -> top1.jpg -->
       <section class="slide text-center" data-bg="#FF2E5B" data-dark="false">
-        <span class="deco-chip top-6 left-6">♥</span>
-        <span class="deco-chip top-14 right-8">✦</span>
-        <span class="deco-chip bottom-16 right-6">✦</span>
-        <span class="deco-sticker top-6 right-7">#1</span>
+        <span class="deco-sticker top-6 right-7">Top 1</span>
         <span class="text-6xl font-extrabold leading-none mb-4">1</span>
-        <label class="polaroid tilt-right relative z-30 cursor-pointer block">
+        <div class="polaroid tilt-right relative z-30">
           <div class="tape"></div>
-          <div class="w-full aspect-[4/3.6] rounded bg-[#FFD6DF] overflow-hidden flex flex-col items-center justify-center border-2 border-dashed border-[#14071D]/25">
-            <img id="photoM1" class="w-full h-full object-cover hidden" alt="Momento 1" />
-            <div id="phM1" src="https://github.com/maneirogreimar9-eng/isabella/blob/main/top2.jpg"class="p-4 text-center text-[#14071D]">
-              <span class="text-3xl block mb-1">💬</span>
-              <span class="text-xs font-extrabold">Toca para subir foto · Momento 1</span>
-            </div>
+          <div class="w-full aspect-[4/3.6] rounded bg-[#FFE3EA] overflow-hidden">
+            <img src="./top1.jpg" alt="Momento 1 — La nota de Insta" class="w-full h-full object-cover" />
           </div>
-          <input type="file" accept="image/*" class="hidden photo-input" data-img="photoM1" data-ph="phM1" />
-          <p class="font-serif-italic text-[#14071D] text-base mt-3">La nota de insta que hizo conocernos... · julio</p>
-        </label>
-        <button type="button" class="clear-photo-btn relative z-30 mt-3 text-[11px] font-bold underline opacity-80 hover:opacity-100" data-img="photoM1" data-ph="phM1">
-          Quitar foto guardada
-        </button>
+          <p class="font-serif-italic text-[#14071D] text-base mt-3">La nota de Insta que hizo conocernos</p>
+        </div>
       </section>
 
-      <!-- 9. Nuestra canción -->
-      <section class="slide text-center gap-4" data-bg="#1B1035" data-dark="false">
-        <span class="deco-chip top-6 left-6 text-[#FF78C4]">♪</span>
-        <span class="deco-chip top-16 right-8 text-[#7CE8FF]">♫</span>
-        <span class="deco-chip bottom-16 right-6 text-[#FFE66D]">✦</span>
-        <span class="deco-sticker bottom-6 left-6 text-[#FF78C4]">Loop</span>
-        <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#FF78C4]">Track del año</p>
-        <h2 class="font-serif-italic text-5xl">Nuestra canción</h2>
-        <button type="button" id="openVinylBtn" class="relative z-30 my-2 group focus:outline-none" aria-label="Abrir vinilo de Gongoli">
-          <div class="vinyl-disc flex items-center justify-center">
-            <div class="w-12 h-12 rounded-full bg-[#FFFDF7] text-[#FF2E5B] font-extrabold text-xs flex items-center justify-center shadow-inner">
-              ▶
-            </div>
-          </div>
-        </button>
+      <!-- 9. Vinilo / Gongoli (2012) -->
+      <section class="slide text-center gap-4" data-bg="#1B0D2B" data-dark="false">
+        <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FF78C4]">Nuestra canción del año</p>
+        <div class="vinyl-disc" id="vinylDisc"></div>
         <div>
-          <p class="text-2xl font-extrabold">Gongoli (2012)</p>
-          <p class="text-sm opacity-75 mt-0.5">Gongolidos Mendoza / Gongoli (2012) - Álvaro Díaz</p>
+          <h2 class="text-2xl font-extrabold">Gongoli (2012)</h2>
+          <p class="text-xs opacity-75 mt-1" id="audioStatus">Toca reproducir para escuchar</p>
         </div>
-      </section>
-
-      <!-- 10. Nuestro mes -->
-      <section class="slide text-center gap-2" data-bg="#FF7A00" data-dark="true">
-        <span class="deco-chip top-6 right-7 text-[#14071D]">✦</span>
-        <span class="deco-chip top-16 left-7 text-[#14071D]">♡</span>
-        <span class="deco-chip bottom-16 left-7 text-[#14071D]">♡</span>
-        <span class="deco-chip bottom-16 right-7 text-[#14071D]">✧</span>
-        <div class="slide-frame-accent px-8 py-9">
-          <p class="font-serif-italic text-3xl text-[#14071D]">Nuestro mes</p>
-          <h2 class="text-7xl font-extrabold text-[#14071D] tracking-tight">julio</h2>
-          <p class="text-sm font-bold text-[#14071D]/80 mt-2">El mes en que nos conocimos</p>
-        </div>
-      </section>
-
-      <!-- 11. Distancia -->
-      <section class="slide text-center gap-5" data-bg="#7A4DFF" data-dark="false">
-        <span class="deco-chip top-6 left-6 text-[#FFE66D]">✦</span>
-        <span class="deco-chip top-16 right-7 text-[#FF78C4]">✧</span>
-        <span class="deco-chip bottom-16 right-6 text-[#FF78C4]">♡</span>
-        <span class="deco-sticker bottom-6 left-6 text-[#FFE66D]">460 km</span>
-        <p class="font-serif-italic text-3xl leading-snug">
-          Somos...<br />las de <span class="underline decoration-wavy decoration-[#FFE66D]">460 km</span> de distancia
-        </p>
-        <div class="flex items-center gap-4 my-1">
-          <span class="px-4 py-2 rounded-full bg-white text-[#14071D] font-extrabold text-xs">📍 Tú</span>
-          <span class="tracking-[0.35em] text-[#FFE66D] font-bold">••••</span>
-          <span class="px-4 py-2 rounded-full bg-white text-[#14071D] font-extrabold text-xs">📍 Yo</span>
-        </div>
-        <p class="text-sm font-semibold max-w-[260px] opacity-90">
-          Contando los días para vernos; cada kilómetro vale la pena.
-        </p>
-      </section>
-
-      <!-- 12. Premios del año -->
-      <section class="slide items-start text-left px-7" data-bg="#FFE66D" data-dark="true">
-        <span class="deco-chip top-6 right-6 text-[#14071D]">★</span>
-        <span class="deco-chip bottom-14 right-7 text-[#14071D]">♡</span>
-        <span class="deco-sticker top-5 right-16 text-[#14071D] bg-black/10 border-black/15">Awards</span>
-        <h2 class="text-5xl font-extrabold text-[#14071D] leading-[0.95] mb-6">
-          Premios<br /><span class="font-serif-italic text-6xl font-normal">del año</span>
-        </h2>
-        <div class="w-full space-y-4 text-[#14071D]">
-          <div class="bg-white/60 rounded-2xl p-3.5">
-            <p class="text-xs font-semibold opacity-75">Premio a quien tarda más en arreglarse</p>
-            <p class="font-serif-italic text-3xl text-[#FF2E5B]">Isabella</p>
+        <div class="w-full max-w-[290px] space-y-2 relative z-30">
+          <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" class="w-full accent-[#FF2E5B]" />
+          <div class="flex justify-between text-[11px] opacity-80">
+            <span id="currentTime">0:00</span>
+            <span id="durationTime">0:00</span>
           </div>
-          <div class="bg-white/60 rounded-2xl p-3.5">
-            <p class="text-xs font-semibold opacity-75">Premio a quien manda más audios</p>
-            <p class="font-serif-italic text-3xl text-[#7A4DFF]">Isabella</p>
-          </div>
-          <div class="bg-white/60 rounded-2xl p-3.5">
-            <p class="text-xs font-semibold opacity-75">Premio a quien llega tarde</p>
-            <p class="font-serif-italic text-3xl text-[#FF7A00]">Greimar</p>
-          </div>
+          <button type="button" id="vinylPlayBtn" class="mt-2 px-6 py-2.5 rounded-full bg-[#FF2E5B] text-white font-extrabold text-sm">
+            ▶ Reproducir
+          </button>
         </div>
       </section>
 
-      <!-- 13. Metas 2027 -->
-      <section class="slide items-start text-left px-7" data-bg="#1B0A2E" data-dark="false">
-        <span class="deco-chip top-6 right-6 text-[#FF78C4]">✧</span>
-        <span class="deco-chip bottom-14 right-7 text-[#FFE66D]">✦</span>
-        <span class="deco-sticker top-5 right-16 text-[#FFE66D]">Wishlist</span>
-        <h2 class="text-5xl font-extrabold leading-none mb-6">
-          Para <span class="font-serif-italic text-6xl text-[#FF78C4] font-normal">2027</span>
-        </h2>
-        <ul class="space-y-4 text-xl font-bold">
-          <li class="flex items-center gap-3"><span class="text-[#FF2E5B]">♥</span> Ir a un concierto juntas</li>
-          <li class="flex items-center gap-3"><span class="text-[#FF78C4]">♥</span> Verte y abrazarte todos los días</li>
-          <li class="flex items-center gap-3"><span class="text-[#FFE66D]">♥</span> Un arrunchis viendo series</li>
-        </ul>
-      </section>
-
-      <!-- 14. Carta con sobre animado y revelación escalonada -->
-      <section class="slide text-center gap-3" data-bg="#FF78C4" data-dark="true">
-        <span class="deco-chip top-6 left-6 text-[#14071D]">♡</span>
-        <span class="deco-chip top-16 right-7 text-[#14071D]">✦</span>
-        <span class="deco-chip bottom-16 right-6 text-[#14071D]">✦</span>
-        <span class="deco-sticker bottom-6 left-6 text-[#14071D] bg-white/40 border-[#14071D]/15">Carta</span>
-        <p class="font-serif-italic text-3xl text-[#14071D]">Una carta para ti</p>
-
-        <div id="envelopeWrap" class="envelope-wrap relative z-30 mt-2" role="button" tabindex="0" aria-label="Abrir sobre">
+      <!-- 10. Sobre / Carta -->
+      <section class="slide text-center gap-4" data-bg="#5B21B6" data-dark="false">
+        <div class="envelope-wrap relative z-30" id="envelopeWrap">
           <div class="env-back"></div>
-          <div class="env-front"></div>
           <div class="env-flap"></div>
-          <div class="env-seal">❤</div>
+          <div class="env-front"></div>
+          <div class="env-seal">♥</div>
         </div>
-        <p id="envelopeHint" class="text-xs font-extrabold text-[#14071D]/80 mt-2">
-          Toca el sobre para abrirlo 💌
-        </p>
+        <p id="envHint" class="text-xs font-bold uppercase tracking-widest opacity-85">Toca el sobre para abrir</p>
 
-        <div id="letterStage" class="letter-stage hidden relative z-30">
-          <div id="letterParas" class="space-y-3 text-sm font-semibold text-[#14071D] leading-relaxed">
-            <p class="letter-para">
-              Gracias por este medio año que me has regalado, haberte conocido definitivamente es lo mejor que me ha pasado en la vida y siempre lo voy a agradecer.
-            </p>
-            <p class="letter-para">
-              A pesar de todas las peleas y discusiones, siempre volvemos a lo mismo: que yo te amo y que el amor que siento por ti cada día crece más.
-            </p>
-            <p class="letter-para">
-              Y por eso hoy te quiero hacer una pregunta para terminar de oficializar lo nuestro porque ya va... y me hubiera gustado hacerlo en persona pero bueno no...
-            </p>
-            <p class="letter-para text-base font-extrabold text-[#FF2E5B]">
-              Isabella Stefania Ascanio Mora (el amor de mi vida), ¿me dejarías entrar a tu vida siendo tu novia?
-            </p>
-            <p class="letter-para">
-              Te amo infinitamente amor nunca lo dudes te amo te amoo, me muero de amor por ti para q lo sepas odiosita.
-            </p>
-            <p class="letter-para font-serif-italic text-lg text-[#14071D]/80">
-              Y ya pq no me dejó escribir más 💕
-            </p>
-          </div>
-
-          <div class="mt-5 flex items-center justify-between gap-2">
-            <span id="letterCounter" class="text-xs font-bold text-[#14071D]/60">1 / 6</span>
-            <button
-              type="button"
-              id="letterNextBtn"
-              class="bg-[#FF2E5B] text-white font-extrabold text-xs px-5 py-2.5 rounded-full shadow-lg active:scale-95 transition"
-            >
-              Siguiente párrafo →
-            </button>
-          </div>
+        <div class="letter-stage hidden text-[#14071D] relative z-30" id="letterStage">
+          <p class="letter-para text-sm font-semibold leading-relaxed mb-3">Isabella,</p>
+          <p class="letter-para text-sm leading-relaxed mb-3">
+            Gracias por hacer que este 2026 tuviera momentos que no se me borran ni queriendo.
+          </p>
+          <p class="letter-para text-sm leading-relaxed mb-3">
+            Entre risas, distancia y cada nota, me quedo con lo bonito de habernos encontrado.
+          </p>
+          <p class="letter-para text-sm font-bold">Con cariño, Greimar.</p>
         </div>
       </section>
 
-      <!-- 15. Tarjeta final para historias -->
-      <section class="slide text-center gap-4" data-bg="#14071D" data-dark="false">
-        <span class="deco-chip top-6 left-6 text-[#FF78C4]">✦</span>
-        <span class="deco-chip top-16 right-7 text-[#7CE8FF]">✧</span>
-        <span class="deco-chip bottom-16 right-6 text-[#FFE66D]">♡</span>
-        <span class="deco-sticker bottom-6 left-6 text-[#FF78C4]">Final</span>
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-white/75">Lista para compartir</p>
-
-        <div id="summaryCard" class="summary-card text-left bg-[#2A103D] text-white border border-white/15">
-          <h3 class="text-3xl font-extrabold leading-none">Mi 2026 juntas</h3>
-          <div class="my-4 flex items-center gap-3.5 bg-white/10 rounded-2xl p-3">
-            <span class="text-3xl">❤️</span>
-            <div>
-              <p class="text-2xl font-extrabold leading-none">167</p>
-              <p class="text-[11px] opacity-80">días juntas</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3 text-xs">
-            <div>
-              <p class="opacity-70">besos (aprox.)</p>
-              <p class="text-xl font-extrabold text-[#FFE66D]">25</p>
-            </div>
-            <div>
-              <p class="opacity-70">kilómetros</p>
-              <p class="text-xl font-extrabold text-[#7CE8FF]">460</p>
-            </div>
-            <div>
-              <p class="opacity-70">canción</p>
-              <p class="font-bold leading-tight mt-0.5">Gongoli (2012)</p>
-            </div>
-            <div>
-              <p class="opacity-70">mes</p>
-              <p class="font-bold mt-0.5">Julio</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Selector de temas/colores funcional -->
-        <div class="relative z-30 flex items-center justify-center gap-2 flex-wrap">
-          <button type="button" class="theme-btn px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#2A103D] text-white ring-2 ring-white" data-theme="berry">Berry</button>
-          <button type="button" class="theme-btn px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FF2E5B] text-white" data-theme="rose">Rosa</button>
-          <button type="button" class="theme-btn px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FFE66D] text-[#14071D]" data-theme="sol">Sol</button>
-          <button type="button" class="theme-btn px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FFFDF7] text-[#14071D]" data-theme="crema">Crema</button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Controles inferiores Anterior / Siguiente -->
-    <footer class="relative z-30 px-5 pb-4 pt-2 flex items-center justify-between gap-3">
-      <button type="button" id="prevBtn" class="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 text-xs font-extrabold uppercase tracking-wider transition">
-        ← Anterior
-      </button>
-      <button type="button" id="nextBtn" class="px-6 py-2.5 rounded-full bg-white text-[#14071D] text-xs font-extrabold uppercase tracking-wider shadow-lg active:scale-95 transition">
-        Siguiente →
-      </button>
-    </footer>
-
-    <!-- Modal de vinilo giratorio para Gongoli (2012) -->
-    <div id="vinylModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-6">
-      <div class="w-full max-w-xs rounded-3xl bg-[#1D0F2E] border border-white/15 p-6 text-center text-white shadow-2xl">
-        <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#FF78C4]">Reproduciendo</p>
-        <h3 class="font-serif-italic text-3xl mt-1">Gongoli (2012)</h3>
-        <p class="text-xs text-white/70 mt-0.5">Gongolidos Mendoza / Gongoli (2012) - Álvaro Díaz</p>
-        <div class="my-4 flex justify-center">
-          <div id="modalVinylDisc" class="vinyl-disc spinning"></div>
-        </div>
-        <audio id="vinylAudio" preload="metadata" loop class="hidden"></audio>
-        <label class="mb-3 inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-[11px] font-bold cursor-pointer transition">
-          <span>🎵 Cargar MP3 / M4A / WAV</span>
-          <input type="file" id="vinylAudioInput" accept=".mp3,.m4a,.wav,audio/*" class="hidden" />
-        </label>
-        <p id="audioStatus" class="text-[11px] text-white/65 mb-3">
-          Respaldo ambiental activo (o carga tu MP3/M4A/WAV local)
-        </p>
-        <div class="flex items-center justify-center gap-3">
-          <button type="button" id="toggleSpinBtn" class="px-4 py-2 rounded-full bg-[#FF2E5B] text-xs font-extrabold">
-            Reproducir
-          </button>
-          <button type="button" id="closeVinylBtn" class="px-4 py-2 rounded-full bg-white/15 text-xs font-extrabold">
-            Cerrar
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (() => {
-      // Carga local de fotos en Polaroids (Top 5 al 1) + persistencia en localStorage
-      const PHOTO_STORAGE_PREFIX = 'mi_ano_2026_photo_';
-
-      function applyPhoto(imgId, phId, dataUrl) {
-        const img = document.getElementById(imgId);
-        const ph = document.getElementById(phId);
-        if (!img) return;
-        if (dataUrl) {
-          img.src = dataUrl;
-          img.classList.remove('hidden');
-          if (ph) ph.classList.add('hidden');
-        } else {
-          img.removeAttribute('src');
-          img.classList.add('hidden');
-          if (ph) ph.classList.remove('hidden');
-        }
-      }
-
-      document.querySelectorAll('.photo-input').forEach((input) => {
-        const imgId = input.dataset.img;
-        const phId = input.dataset.ph;
-        try {
-          const saved = localStorage.getItem(PHOTO_STORAGE_PREFIX + imgId);
-          if (saved) applyPhoto(imgId, phId, saved);
-        } catch (_) {}
-
-        input.addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const dataUrl = ev.target && ev.target.result;
-            if (!dataUrl) return;
-            applyPhoto(imgId, phId, dataUrl);
-            try {
-              localStorage.setItem(PHOTO_STORAGE_PREFIX + imgId, dataUrl);
-            } catch (_) {}
-          };
-          reader.readAsDataURL(file);
-        });
-      });
-
-      document.querySelectorAll('.clear-photo-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const imgId = btn.dataset.img;
-          const phId = btn.dataset.ph;
-          applyPhoto(imgId, phId, '');
-          try {
-            localStorage.removeItem(PHOTO_STORAGE_PREFIX + imgId);
-          } catch (_) {}
-        });
-      });
-
-      // Modal de vinilo giratorio para Gongoli (2012) + Audio continuo global
-      const vinylModal = document.getElementById('vinylModal');
-      const openVinylBtn = document.getElementById('openVinylBtn');
-      const closeVinylBtn = document.getElementById('closeVinylBtn');
-      const toggleSpinBtn = document.getElementById('toggleSpinBtn');
-      const modalVinylDisc = document.getElementById('modalVinylDisc');
-      const storyVinylDisc = document.querySelector('.vinyl-disc');
-      const vinylAudio = document.getElementById('vinylAudio');
-      const vinylAudioInput = document.getElementById('vinylAudioInput');
-      const vinylPlayBtn = document.getElementById('toggleSpinBtn');
-      const audioStatus = document.getElementById('audioStatus');
-
-      let audioCtx = null;
-      let synthTimer = null;
-      let hasCustomAudio = false;
-      let isPlayingVinyl = false;
-      let objectAudioUrl = null;
-      let userPaused = false;
-      let autoplayUnlocked = false;
-      let currentVolume = 0.65;
-      vinylAudio.volume = currentVolume;
-
-      function syncAudioUI() {
-        modalVinylDisc.classList.toggle('spinning', isPlayingVinyl);
-        storyVinylDisc.classList.toggle('spinning', isPlayingVinyl);
-        vinylPlayBtn.textContent = isPlayingVinyl ? 'Pausar' : 'Reproducir';
-      }
-
-      function playSynthStep(step) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) audioCtx = new AudioContextClass();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        const notes = [261.63, 329.63, 392.0, 329.63, 349.23, 440.0, 392.0, 329.63];
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.value = notes[step % notes.length];
-        const peak = Math.max(0.0005, currentVolume * 0.065);
-        gain.gain.setValueAtTime(0.0005, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(peak, audioCtx.currentTime + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0004, audioCtx.currentTime + 0.34);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.36);
-      }
-
-      function startSynthLoop() {
-        stopSynthLoop();
-        let step = 0;
-        playSynthStep(step++);
-        synthTimer = setInterval(() => {
-          if (isPlayingVinyl && !hasCustomAudio) {
-            playSynthStep(step++);
-          }
-        }, 420);
-      }
-
-      function stopSynthLoop() {
-        if (synthTimer) {
-          clearInterval(synthTimer);
-          synthTimer = null;
-        }
-      }
-
-      function setVinylPlayback(play, options = {}) {
-        const fromUser = Boolean(options.fromUser);
-        if (!play && fromUser) userPaused = true;
-        if (play) userPaused = false;
-
-        isPlayingVinyl = play;
-        syncAudioUI();
-
-        if (play) {
-          if (hasCustomAudio) {
-            vinylAudio.play().catch(() => {});
-          } else {
-            startSynthLoop();
-          }
-        } else {
-          vinylAudio.pause();
-          stopSynthLoop();
-        }
-      }
-
-      function handleAudioFileSelect(file) {
-        if (!file) return;
-        if (objectAudioUrl) URL.revokeObjectURL(objectAudioUrl);
-        objectAudioUrl = URL.createObjectURL(file);
-        vinylAudio.src = objectAudioUrl;
-        vinylAudio.loop = true;
-        vinylAudio.volume = currentVolume;
-        hasCustomAudio = true;
-        audioStatus.textContent = `Reproduciendo: ${file.name}`;
-        setVinylPlayback(true, { fromUser: true });
-      }
-
-      vinylAudioInput.addEventListener('change', (e) => {
-        handleAudioFileSelect(e.target.files && e.target.files[0]);
-      });
-
-      vinylAudio.addEventListener('ended', () => {
-        if (!vinylAudio.loop) setVinylPlayback(false);
-      });
-
-      openVinylBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        vinylModal.classList.remove('hidden');
-        vinylModal.classList.add('flex');
-        setVinylPlayback(true, { fromUser: true });
-      });
-
-      toggleSpinBtn.addEventListener('click', () => {
-        setVinylPlayback(!isPlayingVinyl, { fromUser: true });
-      });
-
-      closeVinylBtn.addEventListener('click', () => {
-        // Mantener la música continua sonando al cerrar el modal; solo ocultar el modal
-        vinylModal.classList.add('hidden');
-        vinylModal.classList.remove('flex');
-      });
-
-      // Intentar iniciar la música continua en el primer toque/clic del usuario
-      function unlockBackgroundAudio() {
-        if (autoplayUnlocked) return;
-        autoplayUnlocked = true;
-        if (!userPaused && !isPlayingVinyl) {
-          setVinylPlayback(true);
-        }
-      }
-      document.addEventListener('pointerdown', unlockBackgroundAudio, { once: true, passive: true });
-      syncAudioUI();
-
-      // Confeti sutil
-      function launchConfetti() {
-        const glyphs = ['❤️', '💖', '✨', '🌸'];
-        for (let i = 0; i < 24; i++) {
-          const piece = document.createElement('span');
-          piece.className = 'confetti-piece';
-          piece.textContent = glyphs[i % glyphs.length];
-          piece.style.left = Math.random() * 100 + 'vw';
-          piece.style.fontSize = (14 + Math.random() * 14) + 'px';
-          piece.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
-          document.body.appendChild(piece);
-          setTimeout(() => piece.remove(), 4200);
-        }
-      }
-
-      // Sobre animado + revelación escalonada
-      const envelopeWrap = document.getElementById('envelopeWrap');
-      const envelopeHint = document.getElementById('envelopeHint');
-      const letterStage = document.getElementById('letterStage');
-      const letterParas = Array.from(document.querySelectorAll('.letter-para'));
-      const letterNextBtn = document.getElementById('letterNextBtn');
-      const letterCounter = document.getElementById('letterCounter');
-      let paraIdx = 0;
-      let confettiFired = false;
-
-      function renderLetter() {
-        letterParas.forEach((p, i) => p.classList.toggle('visible', i <= paraIdx));
-        letterCounter.textContent = `${paraIdx + 1} / ${letterParas.length}`;
-        letterNextBtn.textContent = paraIdx >= letterParas.length - 1 ? 'Ver tarjeta final →' : 'Siguiente párrafo →';
-        if (paraIdx >= letterParas.length - 1 && !confettiFired) {
-          confettiFired = true;
-          launchConfetti();
-        }
-      }
-
-      function openEnvelope() {
-        if (envelopeWrap.classList.contains('open')) return;
-        envelopeWrap.classList.add('open');
-        envelopeHint.classList.add('hidden');
-        setTimeout(() => {
-          envelopeWrap.classList.add('hidden');
-          letterStage.classList.remove('hidden');
-          paraIdx = 0;
-          confettiFired = false;
-          renderLetter();
-        }, 520);
-      }
-
-      envelopeWrap.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openEnvelope();
-      });
-      envelopeWrap.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openEnvelope();
-        }
-      });
-
-      letterNextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (paraIdx < letterParas.length - 1) {
-          paraIdx++;
-          renderLetter();
-          letterStage.scrollTo({ top: letterStage.scrollHeight, behavior: 'smooth' });
-        } else {
-          goTo(index + 1);
-        }
-      });
-
-      // Selector de temas/colores para la tarjeta final
-      const summaryCard = document.getElementById('summaryCard');
-      const themeBtns = Array.from(document.querySelectorAll('.theme-btn'));
-      const themes = {
-        berry: 'summary-card text-left bg-[#2A103D] text-white border border-white/15',
-        rose: 'summary-card text-left bg-[#FF2E5B] text-white border border-white/25',
-        sol: 'summary-card text-left bg-[#FFE66D] text-[#14071D] border border-[#14071D]/15',
-        crema: 'summary-card text-left bg-[#FFFDF7] text-[#14071D] border border-[#14071D]/15'
-      };
-
-      themeBtns.forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const key = btn.dataset.theme;
-          if (!themes[key]) return;
-          summaryCard.className = themes[key];
-          themeBtns.forEach((b) => b.classList.toggle('ring-2', b === btn));
-          themeBtns.forEach((b) => b.classList.toggle('ring-white', b === btn));
-        });
-      });
-
-      // Motor de navegación de historias (barra segmentada, botones, toque y teclado)
-      const storyShell = document.getElementById('storyShell');
-      const slides = Array.from(document.querySelectorAll('.slide'));
-      const progressSegments = document.getElementById('progressSegments');
-      const storyCounter = document.getElementById('storyCounter');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-      const tapPrev = document.getElementById('tapPrev');
-      const tapNext = document.getElementById('tapNext');
-
-      let index = 0;
-      progressSegments.style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
-
-      const segEls = slides.map((_, i) => {
-        const seg = document.createElement('button');
-        seg.type = 'button';
-        seg.className = 'progress-seg';
-        seg.setAttribute('aria-label', `Ir a historia ${i + 1}`);
-        const fill = document.createElement('div');
-        fill.className = 'progress-seg-fill';
-        seg.appendChild(fill);
-        seg.addEventListener('click', (e) => {
-          e.stopPropagation();
-          goTo(i);
-        });
-        progressSegments.appendChild(seg);
-        return seg;
-      });
-
-      function goTo(nextIndex) {
-        if (!slides.length) return;
-        const clamped = Math.max(0, Math.min(slides.length - 1, nextIndex));
-        index = clamped;
-
-        slides.forEach((slide, i) => {
-          slide.classList.toggle('active', i === index);
-        });
-
-        const currentSlide = slides[index];
-        if (currentSlide) {
-          const bg = currentSlide.dataset.bg || '#FF2E5B';
-          const isDarkInk = currentSlide.dataset.dark === 'true';
-          storyShell.style.setProperty('--bg-story', bg);
-          storyShell.style.color = isDarkInk ? '#14071D' : '#FFFFFF';
-        }
-
-        segEls.forEach((seg, i) => {
-          seg.classList.remove('done', 'active');
-          if (i < index) seg.classList.add('done');
-          else if (i === index) seg.classList.add('active');
-        });
-
-        storyCounter.textContent = `${index + 1} / ${slides.length}`;
-        prevBtn.disabled = index === 0;
-        nextBtn.textContent = index === slides.length - 1 ? 'Repetir ↺' : 'Siguiente →';
-      }
-
-      prevBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        goTo(index - 1);
-      });
-
-      nextBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (index >= slides.length - 1) goTo(0);
-        else goTo(index + 1);
-      });
-
-      tapPrev.addEventListener('click', () => goTo(index - 1));
-      tapNext.addEventListener('click', () => {
-        if (index >= slides.length - 1) goTo(0);
-        else goTo(index + 1);
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (!vinylModal.classList.contains('hidden')) {
-          if (e.key === 'Escape') {
-            setVinylPlayback(false);
-            vinylModal.classList.add('hidden');
-            vinylModal.classList.remove('flex');
-          }
-          return;
-        }
-        if (e.key === 'ArrowRight') goTo(index + 1);
-        if (e.key === 'ArrowLeft') goTo(index - 1);
-      });
-
-      let touchStartX = 0;
-      let touchStartY = 0;
-      storyShell.addEventListener('touchstart', (e) => {
-        if (!e.touches || !e.touches[0]) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }, { passive: true });
-
-      storyShell.addEventListener('touchend', (e) => {
-        if (!e.changedTouches || !e.changedTouches[0]) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-          if (dx < 0) goTo(index + 1);
-          else goTo(index - 1);
-        }
-      }, { passive: true });
-
-      goTo(0);
-    })();
-  </script>
-<audio src="https://github.com/maneirogreimar9-eng/isabella/blob/main/gongoli-2012.mp3" autoplay loop>/body>
-</html>
+      <!-- 11. Cierre Mi 2026 juntas -->
+      <section class="slide text-center" data-bg="#12071C" data-dark="false">
+        <div class="summary-card bg-white text-[#14071D] relative z-30">
+          <p class="text
